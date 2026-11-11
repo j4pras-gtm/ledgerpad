@@ -1,8 +1,9 @@
-// The Ferrum mark.
+// The Ledgerpad mark.
 //
-// The app is named after iron, so the mark is iron's tile from the periodic table: atomic number 26
-// in the corner, the symbol Fe filling the square. It reads as a logo at 20px and as a real thing at
-// 200px, and it needs no wordmark beside it to say what it is.
+// A ledger sheet: ruled horizontal lines with a margin rule down the left, inside the app's tile.
+// It is a real, nameable object rather than an abstraction, it reads at 16px and holds up at 200px,
+// and it survives a rename — the brand comes from the ledger idea, not from any letterform, so
+// changing LITE_BRAND_NAME never dates the glyph.
 //
 // Drawn rather than imported, so it inherits the theme instead of shipping two PNGs. The identical
 // shape is in `web/public/favicon.svg` for the browser tab — the only place it cannot be a
@@ -17,6 +18,7 @@ interface Props {
 
 export function Mark({ size = 22, variant = "solid", className }: Props) {
   const solid = variant === "solid";
+  const ink = solid ? "var(--on-primary)" : "currentColor";
   return (
     <svg
       width={size}
@@ -24,7 +26,7 @@ export function Mark({ size = 22, variant = "solid", className }: Props) {
       viewBox="0 0 32 32"
       className={className}
       role="img"
-      aria-label="Ledgerpad"
+      aria-label="Ledger"
     >
       <rect
         x={solid ? 0 : 0.9}
@@ -36,30 +38,20 @@ export function Mark({ size = 22, variant = "solid", className }: Props) {
         stroke={solid ? "none" : "currentColor"}
         strokeWidth="1.8"
       />
-      {/* The atomic number, small and in the corner exactly as a real tile prints it. */}
-      <text
-        x="5.5"
-        y="10.5"
-        fill={solid ? "var(--on-primary)" : "currentColor"}
-        fillOpacity="0.72"
-        fontSize="8"
-        fontWeight="500"
-        fontFamily="var(--font-mono, ui-monospace, monospace)"
-      >
-        26
-      </text>
-      <text
-        x="16"
-        y="26"
-        textAnchor="middle"
-        fill={solid ? "var(--on-primary)" : "currentColor"}
-        fontSize="17"
-        fontWeight="600"
-        letterSpacing="-0.5"
-        fontFamily="var(--font-ui, system-ui, sans-serif)"
-      >
-        Lp
-      </text>
+      {/* The margin rule: standing where a ledger page prints its vertical divider. */}
+      <line
+        x1="10.5"
+        y1={solid ? 8 : 9}
+        x2="10.5"
+        y2={solid ? 24 : 23}
+        stroke={ink}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeOpacity="0.55"
+      />
+      {/* The ruled lines, evenly spaced the way the real page is. */}
+      <line x1="14" y1="12" x2={solid ? 24 : 23} y2="12" stroke={ink} strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="14" y1="18.5" x2={solid ? 24 : 23} y2="18.5" stroke={ink} strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }

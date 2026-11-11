@@ -1244,7 +1244,7 @@ export function App() {
           ])
         }
       >
-        <div className="cc-appbar__brand" title="Ledgerpad">
+        <div className="cc-appbar__brand" title={me.brand.name}>
           <Mark size={22} />
         </div>
 
@@ -2111,6 +2111,7 @@ function EmptyState({
   onBuild: () => void;
   onBrowse: () => void;
 }) {
+  const brand = useSession().me.brand.name;
   return (
     <div className="cc-empty">
       {/*
@@ -2128,7 +2129,7 @@ function EmptyState({
         <h1 className="cc-empty__title">{error ? "Can’t read your tables" : "No tables yet"}</h1>
         <p className="cc-empty__copy">
           {error
-            ? `${error} Ledgerpad runs on this machine — start it, then press Try again.`
+            ? `${error} ${brand} runs on this machine — start it, then press Try again.`
             : "A table is a grid of rows where each column can be typed in, or fill itself in by asking a model, running a rule or calling an API."}
         </p>
         <div className="cc-empty__actions">

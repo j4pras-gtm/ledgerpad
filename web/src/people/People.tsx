@@ -128,7 +128,7 @@ export function People({ me, onSessionChanged }: Props) {
           <h2 className="cc-people__h2">People</h2>
           <p className="cc-people__blurb">
             Everyone who can sign in here. A viewer cannot start a run, which matters more than it
-            sounds: running is the only thing in Ledgerpad that spends money.
+            sounds: running is the only thing in this workspace that spends money.
           </p>
         </div>
         {/* Shrunk to its content and pinned right — the count is short and a stretched box beside it

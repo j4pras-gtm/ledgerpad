@@ -124,7 +124,7 @@ export function Providers() {
       <p className="cc-prov__caveat">
         <IconAlert />
         <span>
-          None of these publish a rate Ferrum can read, so a cost estimate needs their price entering
+          None of these publish a rate the engine can read, so a cost estimate needs their price entering
           once — press <strong>Price</strong> on any of them and copy it off their pricing page. Until
           then a column on their models shows no estimate and no spend, and a per-cell dollar limit on
           it cannot be enforced. Runs through OpenRouter are priced automatically.

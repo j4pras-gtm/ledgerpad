@@ -1,0 +1,9 @@
+Config-first brand layer (LITE_BRAND_NAME)
+
+- src/brand.ts: single point of brand truth (name, support link, assistant label), import-free, with structural tests
+- /api/session now serves brand {name, supportLink} so a rename is an env change, never a rebuild
+- Web consumes served brand: app bar, empty-state copy, sign-in copy, People screen, tab title
+- SupportButton reworked: renders nothing unless support link is set (also fixes the process.env-in-browser landmine); dead WhatsApp supportLink module + test removed
+- Mark.tsx + favicon: Fe periodic-table glyph replaced with a rename-proof ledger motif
+- package.json renamed to ledgerpad; .env.example + DEPLOY-RAILWAY.md updated
+- Verified: typecheck clean, 97/97 test files pass, web build ok, e2e boot serves brand from env (LITE_BRAND_NAME=Notepad Plus -> /api/session brand.name)

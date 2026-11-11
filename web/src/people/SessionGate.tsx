@@ -30,6 +30,7 @@ interface Ctx {
 const OPTIMISTIC: SessionState = {
   claimed: false,
   shared: false,
+  brand: { name: "Ledgerpad", supportLink: "" },
   person: null,
   can: { write: true, spend: true, settings: true, people: true, own: true },
 };
@@ -52,6 +53,11 @@ export function SessionGate({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => { reload(); }, [reload]);
+
+  /** The tab title is the served brand, so a rename is an env change, not a rebuild. */
+  useEffect(() => {
+    if (me) document.title = me.brand.name;
+  }, [me?.brand.name]);
 
   /**
    * Someone signing out in another tab, or a session ending while this one sat idle.

@@ -11,6 +11,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { session, type Role, type SessionState } from "../api.ts";
 import "./SignIn.css";
+import { useSession } from "./SessionGate.tsx";
 
 /** What the screen is for right now. */
 type Mode = "signin" | "claim" | "invite";
@@ -33,6 +34,7 @@ interface Props {
 }
 
 export function SignIn({ unclaimed, shared, signedInAs, onSignedIn }: Props) {
+  const brand = useSession().me.brand.name;
   // An invite link is /invite/<token>. Read once — the token is a credential, so it is taken out of
   // the address bar as soon as it has been read rather than left in the history.
   const [token] = useState<string | null>(() => {
@@ -83,7 +85,7 @@ export function SignIn({ unclaimed, shared, signedInAs, onSignedIn }: Props) {
   };
 
   const title =
-    mode === "claim" ? "Set up Ledgerpad"
+    mode === "claim" ? `Set up ${brand}`
     : mode === "invite" ? "Join this workspace"
     : "Sign in";
 
@@ -101,7 +103,7 @@ export function SignIn({ unclaimed, shared, signedInAs, onSignedIn }: Props) {
 
         {mode === "claim" && (
           <p className="cc-signin__lede">
-            This copy of Ledgerpad has nobody on it yet. The account you make now owns it — you will be
+            This copy of {brand} has nobody on it yet. The account you make now owns it — you will be
             able to invite everyone else, and from this moment on everyone signs in.
           </p>
         )}
@@ -119,7 +121,7 @@ export function SignIn({ unclaimed, shared, signedInAs, onSignedIn }: Props) {
             You are signed in as {signedInAs}. Creating this account signs you out of that one on this
             browser — the invitation is for {email || "someone else"}.{" "}
             <button type="button" className="cc-signin__inline" onClick={() => { window.location.href = "/"; }}>
-              Go back to Ledgerpad instead
+              Go back to {brand} instead
             </button>
           </p>
         )}

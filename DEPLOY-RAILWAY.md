@@ -7,13 +7,13 @@ you are ready.
 ## What you need
 
 - A Railway account (<https://railway.app>).
-- A GitHub repo for the fork (private recommended) — push `ferrum-lite/` there.
+- A private GitHub repo — `j4pras-gtm/ledgerpad`.
 - One OpenRouter key, created fresh for this deployment (rotate-on-expose rule: never paste it
   in chat; enter it only in Railway's variable UI).
 
 ## Steps
 
-1. **Push the fork.** Create a empty private repo and push `ferrum-lite/` to it (main branch).
+1. **Push the fork.** `j4pras-gtm/ledgerpad` already holds it (main branch); re-push any updates.
    `Dockerfile`, `railway.json`, `LICENSE`, `NOTICE` must all be at the repo root.
 
 2. **New project.** Railway → *New Project* → *Deploy from GitHub repo* → pick the fork.
@@ -32,6 +32,7 @@ you are ready.
    | `FERRUM_DEFAULT_MODEL` | `openai/gpt-oss-20b` | The funded default; every column shows it as "Assistant" |
    | `FERRUM_MONTHLY_USD_CAP` | `5.00` | Monthly spend ceiling, USD. Tune to taste |
    | `LITE_SUPPORT_LINK` | *(optional)* `mailto:…` | Nothing renders without it (no upstream support route) |
+   | `LITE_BRAND_NAME` | *(optional)* `Ledgerpad` | What the app calls itself; served from `/api/session`, so it never needs a rebuild |
 
    `FERRUM_HOST`, `FERRUM_DATA_DIR`, `PORT` are already set by `railway.json`.
 
@@ -55,7 +56,7 @@ raise `FERRUM_MONTHLY_USD_CAP` in Railway and redeploy; no rebuild needed.
 ## Local dry-run (no Railway)
 
 ```powershell
-cd ferrum-lite
+cd ledgerpad
 npm install
 npm run web:build
 $env:FERRUM_DATA_DIR="$env:TEMP\lite"; $env:FERRUM_HOST="0.0.0.0"; $env:PORT="4317"

@@ -19,6 +19,7 @@ import { pipeline } from "node:stream/promises";
 import { join } from "node:path";
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { db, getKv, parseCellId, tx } from "./db.ts";
+import { BRAND_NAME, SUPPORT_LINK } from "./brand.ts";
 import { can, mayManage, mayRemove, neededFor, workbookAccess, asRole, type Capability, type Role } from "./access.ts";
 import {
   SESSION_COOKIE, acceptInvite, actorOf, claimInstance, createInvite, endAllSessions, endSession,
@@ -946,6 +947,7 @@ export function createServer(bootId: string) {
     return {
       claimed: isClaimed(),
       shared: IS_SHARED,
+      brand: { name: BRAND_NAME, supportLink: SUPPORT_LINK },
       person: p && { id: p.id, email: p.email, name: p.name, role: p.role },
       can: p
         ? {

@@ -706,6 +706,8 @@ export interface SessionState {
   claimed: boolean;
   /** Bound to a public address. Drives the warnings that only matter off localhost. */
   shared: boolean;
+  /** What this deploy calls itself, served by the engine so a rename is an env var, not a rebuild. */
+  brand: { name: string; supportLink: string };
   person: Me | null;
   can: { write: boolean; spend: boolean; settings: boolean; people: boolean; own: boolean };
 }
