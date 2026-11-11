@@ -1,0 +1,11 @@
+node_modules
+web/node_modules
+web/dist
+_verify
+_testout
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+.git

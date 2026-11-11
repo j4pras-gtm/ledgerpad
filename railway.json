@@ -1,0 +1,18 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": { "builder": "DOCKERFILE", "dockerfilePath": "Dockerfile" },
+  "deploy": {
+    "startCommand": "npm start",
+    "healthcheckPath": "/api/health",
+    "healthcheckTimeout": 60,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  },
+  "variables": {
+    "FERRUM_HOST": "0.0.0.0",
+    "FERRUM_DATA_DIR": "/data",
+    "FERRUM_DEFAULT_MODEL": "openai/gpt-oss-20b",
+    "FERRUM_MONTHLY_USD_CAP": "5.00",
+    "PORT": "4317"
+  }
+}

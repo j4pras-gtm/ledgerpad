@@ -1,0 +1,13 @@
+Ledgerpad lite chassis
+Copyright 2026 the Ledgerpad operators
+
+This product is a debranded deployment fork of Ferrum
+(https://github.com/athm793/ferrum), which is licensed under the
+Apache License, Version 2.0 (the "License"). You may not use these files
+except in compliance with the License. A copy of the License accompanies
+this material as LICENSE.
+
+The upstream Ferrum project, its name, marks and README are the property of
+their authors; this fork renames the product for our own hosted deployment
+and does not suggest endorsement by, or affiliation with, the upstream
+authors.
